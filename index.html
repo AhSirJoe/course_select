@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBS Course Discovery Platform</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/components.css">
+    
+    <style>
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--md-sys-color-primary) 0%, var(--md-sys-color-secondary) 100%);
+            color: white;
+            padding: 64px 24px;
+            text-align: center;
+        }
+        
+        .hero-title {
+            font-size: 48px;
+            font-weight: 500;
+            margin-bottom: 16px;
+            color: white;
+        }
+        
+        .hero-subtitle {
+            font-size: 20px;
+            margin-bottom: 32px;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-search {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Stats Banner */
+        .stats-banner {
+            margin-top: -40px;
+            margin-bottom: 48px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+        }
+        
+        /* Quick Actions */
+        .action-card {
+            background: var(--md-sys-color-surface);
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: var(--md-sys-elevation-1);
+            transition: all 0.2s;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+        
+        .action-card:hover {
+            box-shadow: var(--md-sys-elevation-3);
+            transform: translateY(-4px);
+        }
+        
+        .action-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--md-sys-color-primary-container);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+        
+        .action-icon .material-icons {
+            font-size: 32px;
+            color: var(--md-sys-color-primary);
+        }
+        
+        .action-title {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--md-sys-color-on-surface);
+        }
+        
+        .action-description {
+            font-size: 14px;
+            color: var(--md-sys-color-on-surface-variant);
+        }
+        
+        /* Section Header */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        
+        .section-title {
+            font-size: 28px;
+            font-weight: 500;
+            margin: 0;
+        }
+        
+        /* Course Code Link */
+        .course-link {
+            color: var(--md-sys-color-primary);
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .course-link:hover {
+            color: var(--md-sys-color-secondary);
+            text-decoration: underline;
+        }
+        
+        /* Professor Link */
+        .professor-link {
+            color: var(--md-sys-color-on-surface);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .professor-link:hover {
+            color: var(--md-sys-color-primary);
+            text-decoration: underline;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 36px;
+            }
+            
+            .hero-subtitle {
+                font-size: 16px;
+            }
+            
+            .stats-banner {
+                margin-top: 24px;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="top-app-bar">
+        <div class="container">
+            <div class="flex items-center justify-between" style="height: 100%;">
+                <div class="flex items-center gap-md">
+                    <h2 class="m-0 text-primary">CBS Courses</h2>
+                </div>
+                <ul class="nav-links mobile-hidden">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="professors.html">Professors</a></li>
+                    <li><a href="courses.html">Spring 2026</a></li>
+                </ul>
+                <div class="flex items-center gap-sm">
+                    <button class="icon-button">
+                        <span class="material-icons">search</span>
+                    </button>
+                    <button class="icon-button">
+                        <span class="material-icons">account_circle</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">Discover Your Perfect Course</h1>
+            <p class="hero-subtitle">
+                Explore 176 MBA courses with real student ratings, professor insights, and detailed analytics
+            </p>
+            <div class="hero-search">
+                <div class="search-bar">
+                    <span class="material-icons">search</span>
+                    <input 
+                        type="text" 
+                        id="main-search" 
+                        placeholder="Search courses, professors, or topics..."
+                        autocomplete="off"
+                    >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Banner -->
+    <div class="container">
+        <div class="stats-banner">
+            <div class="stats-grid">
+                <div class="card stat-card">
+                    <div class="stat-value" id="stat-courses">176</div>
+                    <div class="stat-label">Total Courses</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-value" id="stat-professors">215</div>
+                    <div class="stat-label">Professors</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-value" id="stat-spring">24</div>
+                    <div class="stat-label">Spring 2026</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-value" id="stat-rating">4.07</div>
+                    <div class="stat-label">Avg Rating</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <section class="section">
+        <div class="container">
+            <div class="grid grid-3">
+                <a href="courses.html" class="action-card">
+                    <div class="action-icon">
+                        <span class="material-icons">school</span>
+                    </div>
+                    <h3 class="action-title">Browse Courses</h3>
+                    <p class="action-description">Explore all courses by division, rating, and workload</p>
+                </a>
+                
+                <a href="professors.html" class="action-card">
+                    <div class="action-icon">
+                        <span class="material-icons">person</span>
+                    </div>
+                    <h3 class="action-title">Find Professors</h3>
+                    <p class="action-description">Discover top-rated professors and their teaching style</p>
+                </a>
+                
+                <a href="courses.html" class="action-card">
+                    <div class="action-icon">
+                        <span class="material-icons">event</span>
+                    </div>
+                    <h3 class="action-title">Spring 2026</h3>
+                    <p class="action-description">Plan your schedule with available courses</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Course Sections -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">ðŸ† Top Rated Course Sections</h2>
+                <a href="courses.html" class="btn btn-text">View All â†’</a>
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Course</th>
+                            <th>Professor</th>
+                            <th>Division</th>
+                            <th>Course Rating</th>
+                            <th>Prof Rating</th>
+                            <th class="mobile-hidden">Enrollment</th>
+                        </tr>
+                    </thead>
+                    <tbody id="top-sections-table">
+                        <!-- Populated by JS -->
+                        <tr>
+                            <td colspan="7" style="text-align: center; padding: 40px;">
+                                <div class="skeleton" style="height: 200px;"></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Professors -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">â­ Top Rated Professors</h2>
+                <a href="professors.html" class="btn btn-text">View All â†’</a>
+            </div>
+            
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Professor</th>
+                            <th>Division</th>
+                            <th>Rating</th>
+                            <th>Rank %</th>
+                            <th class="mobile-hidden">Courses Taught</th>
+                            <th class="mobile-hidden">Email</th>
+                        </tr>
+                    </thead>
+                    <tbody id="top-professors-table">
+                        <!-- Populated by JS -->
+                        <tr>
+                            <td colspan="7" style="text-align: center; padding: 40px;">
+                                <div class="skeleton" style="height: 200px;"></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: var(--md-sys-color-surface-variant); padding: 32px 0; margin-top: 64px;">
+        <div class="container">
+            <div class="flex justify-between items-center" style="flex-wrap: wrap; gap: 16px;">
+                <p class="m-0 text-muted">
+                    CBS Course Discovery Platform â€¢ Columbia Business School
+                </p>
+                <p class="m-0 text-muted text-sm">
+                    Data updated: November 2025
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/homepage.js"></script>
+</body>
+</html>

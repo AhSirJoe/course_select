@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professor Profile - CBS Course Platform</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+        
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo { 
+            font-size: 1.5rem; 
+            font-weight: 700; 
+            color: #0052CC;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        
+        .nav-links a:hover { color: #0052CC; }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            max-width: 1400px;
+            margin: 2rem auto 0;
+            padding: 0 2rem;
+            display: flex;
+            gap: 0.5rem;
+            color: white;
+            font-size: 0.9rem;
+        }
+        
+        .breadcrumb a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+        }
+        
+        .breadcrumb a:hover { opacity: 1; }
+        
+        /* Header */
+        .header {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        .header-card {
+            background: white;
+            border-radius: 16px;
+            padding: 3rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        
+        .prof-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #0052CC;
+            margin-bottom: 0.5rem;
+        }
+        
+        .prof-title {
+            font-size: 1.25rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        .prof-division {
+            display: inline-block;
+            background: #f0f4ff;
+            color: #0052CC;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .rank-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-left: 0.5rem;
+        }
+        
+        .rank-top1 { background: linear-gradient(135deg, #FFD700, #FFA500); color: #333; }
+        .rank-top5 { background: linear-gradient(135deg, #C0C0C0, #808080); color: white; }
+        .rank-top10 { background: linear-gradient(135deg, #CD7F32, #8B4513); color: white; }
+        .rank-top25 { background: linear-gradient(135deg, #4CAF50, #45a049); color: white; }
+        
+        .contact-info {
+            margin-top: 2rem;
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+        }
+        
+        .contact-item strong { color: #333; }
+        
+        /* Stats Grid */
+        .stats-grid {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #0052CC;
+        }
+        
+        .stat-trend {
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            color: #666;
+        }
+        
+        .trend-up { color: #4CAF50; }
+        .trend-down { color: #f44336; }
+        
+        /* Content */
+        .content {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Table */
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: #f5f5f5;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #ddd;
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        th:hover { background: #e8e8e8; }
+        
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            color: #666;
+        }
+        
+        tr:hover { background: #f9f9f9; }
+        
+        .course-link {
+            color: #0052CC;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .course-link:hover { text-decoration: underline; }
+        
+        .rating {
+            color: #FFA500;
+            font-weight: 600;
+        }
+        
+        .performance-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .perf-excellent { background: #E8F5E9; color: #2E7D32; }
+        .perf-great { background: #E3F2FD; color: #1565C0; }
+        .perf-good { background: #FFF3E0; color: #E65100; }
+        .perf-solid { background: #F5F5F5; color: #616161; }
+        
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .prof-name { font-size: 2rem; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            table { font-size: 0.9rem; }
+            th, td { padding: 0.75rem 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-content">
+            <a href="index.html" class="logo">CBS Course Platform</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="courses.html">Courses</a>
+                <a href="professors.html">Professors</a>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>â€º</span>
+        <a href="professors.html">Professors</a>
+        <span>â€º</span>
+        <span id="breadcrumb-name">Loading...</span>
+    </div>
+    
+    <div id="loading" class="loading">
+        Loading professor data...
+    </div>
+    
+    <div id="content" style="display: none;">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-card">
+                <h1 class="prof-name" id="prof-name"></h1>
+                <div class="prof-title" id="prof-title"></div>
+                <span class="prof-division" id="prof-division"></span>
+                <span id="rank-badge"></span>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <strong>Office:</strong>
+                        <span id="prof-office"></span>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Email:</strong>
+                        <a href="#" id="prof-email"></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Overall Rating</div>
+                <div class="stat-value" id="overall-rating">-</div>
+                <div class="stat-trend">â­ All Time Average</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">Recent Rating</div>
+                <div class="stat-value" id="recent-rating">-</div>
+                <div class="stat-trend" id="trend-text">â­ 2023-2025</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">Courses Taught</div>
+                <div class="stat-value" id="courses-count">-</div>
+                <div class="stat-trend" id="courses-text">Unique Courses</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">Total Sections</div>
+                <div class="stat-value" id="sections-count">-</div>
+                <div class="stat-trend">Since 2019</div>
+            </div>
+        </div>
+        
+        <!-- Courses Taught -->
+        <div class="content">
+            <div class="section">
+                <h2 class="section-title">Courses Taught</h2>
+                <div class="table-container">
+                    <table id="courses-table">
+                        <thead>
+                            <tr>
+                                <th onclick="sortTable('course')">Course</th>
+                                <th onclick="sortTable('name')">Course Name</th>
+                                <th onclick="sortTable('rating')">Avg Rating â­</th>
+                                <th onclick="sortTable('sections')">Sections</th>
+                                <th onclick="sortTable('performance')">Performance</th>
+                            </tr>
+                        </thead>
+                        <tbody id="courses-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Teaching History -->
+            <div class="section">
+                <h2 class="section-title">Teaching History</h2>
+                <div class="table-container">
+                    <table id="history-table">
+                        <thead>
+                            <tr>
+                                <th onclick="sortHistory('term')">Term</th>
+                                <th onclick="sortHistory('course')">Course</th>
+                                <th onclick="sortHistory('courseRating')">Course Rating â­</th>
+                                <th onclick="sortHistory('profRating')">Prof Rating â­</th>
+                                <th onclick="sortHistory('enrollment')">Enrollment</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/professor-detail.js"></script>
+</body>
+</html>

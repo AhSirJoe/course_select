@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Detail - CBS Course Discovery</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <style>
+        :root {
+            --md-sys-color-primary: #0052CC;
+            --md-sys-color-on-primary: #FFFFFF;
+            --md-sys-color-primary-container: #D8E2FF;
+            --md-sys-color-on-primary-container: #001A41;
+            --md-sys-color-secondary: #006874;
+            --md-sys-color-tertiary: #C85200;
+            --md-sys-color-surface: #FEFBFF;
+            --md-sys-color-on-surface: #1A1C1E;
+            --md-sys-color-surface-variant: #E1E2EC;
+            --md-sys-color-on-surface-variant: #44464F;
+            --md-sys-color-outline: #75777F;
+            --md-sys-color-background: #FEFBFF;
+            --md-sys-elevation-1: 0 1px 2px 0 rgba(0,0,0,0.3), 0 1px 3px 1px rgba(0,0,0,0.15);
+            --md-sys-elevation-2: 0 1px 2px 0 rgba(0,0,0,0.3), 0 2px 6px 2px rgba(0,0,0,0.15);
+            --md-sys-elevation-3: 0 4px 8px 3px rgba(0,0,0,0.15), 0 1px 3px 0 rgba(0,0,0,0.3);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--md-sys-color-background);
+            color: var(--md-sys-color-on-surface);
+        }
+        
+        /* Top Bar */
+        .top-app-bar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--md-sys-color-surface);
+            box-shadow: var(--md-sys-elevation-2);
+            height: 64px;
+            padding: 0 24px;
+        }
+        
+        .top-app-bar-content {
+            max-width: 1440px;
+            margin: 0 auto;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo {
+            width: 40px;
+            height: 40px;
+            background: var(--md-sys-color-primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .nav-link {
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: var(--md-sys-color-on-surface);
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        
+        .nav-link:hover {
+            background: rgba(0, 82, 204, 0.08);
+        }
+        
+        .icon-button {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: transparent;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            color: var(--md-sys-color-on-surface);
+        }
+        
+        .icon-button:hover {
+            background: rgba(0, 82, 204, 0.08);
+        }
+        
+        /* Course Header */
+        .course-header {
+            background: linear-gradient(135deg, var(--md-sys-color-primary) 0%, var(--md-sys-color-secondary) 100%);
+            color: white;
+            padding: 48px 24px;
+        }
+        
+        .course-header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 16px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .breadcrumb a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        .course-code {
+            font-size: 18px;
+            font-weight: 500;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+        
+        .course-title {
+            font-size: 40px;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+        
+        .course-meta {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            max-width: 1200px;
+            margin: -40px auto 0;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+        
+        .stat-card {
+            background: var(--md-sys-color-surface);
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: var(--md-sys-elevation-2);
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--md-sys-color-primary);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: var(--md-sys-color-on-surface-variant);
+        }
+        
+        /* Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 48px auto;
+            padding: 0 24px;
+        }
+        
+        .section {
+            margin-bottom: 48px;
+        }
+        
+        .section-title {
+            font-size: 28px;
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+        
+        .comparison-table {
+            background: var(--md-sys-color-surface);
+            border-radius: 16px;
+            box-shadow: var(--md-sys-elevation-1);
+            overflow: hidden;
+        }
+        
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .comparison-table thead {
+            background: var(--md-sys-color-surface-variant);
+        }
+        
+        .comparison-table th {
+            text-align: left;
+            padding: 16px;
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--md-sys-color-on-surface-variant);
+        }
+        
+        .comparison-table td {
+            padding: 20px 16px;
+            border-top: 1px solid var(--md-sys-color-outline);
+        }
+        
+        .comparison-table tbody tr {
+            transition: background 0.2s;
+        }
+        
+        .comparison-table tbody tr:hover {
+            background: rgba(0, 82, 204, 0.04);
+        }
+        
+        .rank-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .rank-gold {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #000;
+        }
+        
+        .rank-silver {
+            background: linear-gradient(135deg, #C0C0C0 0%, #808080 100%);
+            color: #000;
+        }
+        
+        .rank-bronze {
+            background: linear-gradient(135deg, #CD7F32 0%, #8B4513 100%);
+            color: #fff;
+        }
+        
+        .star-rating {
+            color: #FFB300;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .course-title {
+                font-size: 28px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .comparison-table {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top App Bar -->
+    <header class="top-app-bar">
+        <div class="top-app-bar-content">
+            <div class="logo-section">
+                <div class="logo">CBS</div>
+                <nav class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="professors.html" class="nav-link">Professors</a>
+                    <a href="courses.html" class="nav-link">Courses</a>
+                    <a href="spring-2026.html" class="nav-link">Spring 2026</a>
+                </nav>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <button class="icon-button">
+                    <span class="material-icons">search</span>
+                </button>
+                <button class="icon-button">
+                    <span class="material-icons">account_circle</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Course Header -->
+    <section class="course-header">
+        <div class="course-header-content">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span class="material-icons" style="font-size: 16px;">chevron_right</span>
+                <a href="courses.html">Courses</a>
+                <span class="material-icons" style="font-size: 16px;">chevron_right</span>
+                <span>Loading...</span>
+            </div>
+            
+            <div class="course-code" id="course-code">Loading...</div>
+            <h1 class="course-title" id="course-title">Loading Course...</h1>
+            <div class="course-meta">
+                <div class="meta-item" id="course-division">
+                    <span class="material-icons">business</span>
+                    <span>Loading...</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value" id="avg-rating">
+                <span class="material-icons star-rating">star</span>
+                --
+            </div>
+            <div class="stat-label">Overall Rating</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="recent-rating">
+                <span class="material-icons star-rating">star</span>
+                --
+            </div>
+            <div class="stat-label">Recent (2023-25)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="total-sections">--</div>
+            <div class="stat-label">Total Sections</div>
+        </div>
+        <div class="stat-card" id="rank-badge">
+            <div class="stat-label">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Professors Section -->
+        <section class="section">
+            <h2 class="section-title">Professors Teaching This Course</h2>
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 60px;">Rank</th>
+                            <th>Professor</th>
+                            <th>Avg Rating</th>
+                            <th>Performance</th>
+                        </tr>
+                    </thead>
+                    <tbody id="professors-table">
+                        <tr>
+                            <td colspan="4" style="text-align: center; padding: 24px;">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Sections History -->
+        <section class="section">
+            <h2 class="section-title">Course Sections History</h2>
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Term</th>
+                            <th>Professor</th>
+                            <th>Course Rating</th>
+                            <th>Prof Rating</th>
+                            <th>Enrollment</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sections-table">
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 24px;">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/course-detail.js"></script>
+</body>
+</html>
